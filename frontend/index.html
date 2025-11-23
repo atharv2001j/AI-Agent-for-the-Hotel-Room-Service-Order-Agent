@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Room Service</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 Hotel Room Service</h1>
+            <p class="subtitle">AI-Powered Order Assistant</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h2>Chat with Agent</h2>
+                    <button id="resetBtn" class="reset-btn">Reset Chat</button>
+                </div>
+                
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <strong>Agent:</strong> Welcome! I'm your room service assistant. How may I help you today? 
+                            You can ask me about our menu, dietary options, or place an order.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Type your message... (e.g., 'I want something vegetarian and spicy')"
+                        autocomplete="off"
+                    >
+                    <button id="sendBtn">Send</button>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Guest Info -->
+                <div class="card">
+                    <h3>Guest Information</h3>
+                    <div class="form-group">
+                        <label>Guest ID:</label>
+                        <input type="text" id="guestId" value="guest_001" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>Dietary Restrictions (optional):</label>
+                        <input 
+                            type="text" 
+                            id="dietaryRestrictions" 
+                            placeholder="e.g., vegetarian, gluten-free"
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label>Allergens (optional):</label>
+                        <input 
+                            type="text" 
+                            id="allergens" 
+                            placeholder="e.g., nuts, dairy"
+                        >
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="card">
+                    <h3>Quick Actions</h3>
+                    <button class="action-btn" onclick="sendQuickMessage('Show me the menu')">
+                        📋 View Menu
+                    </button>
+                    <button class="action-btn" onclick="sendQuickMessage('What vegetarian options do you have?')">
+                        🥗 Vegetarian Options
+                    </button>
+                    <button class="action-btn" onclick="sendQuickMessage('I want something spicy')">
+                        🌶️ Spicy Items
+                    </button>
+                    <button class="action-btn" onclick="sendQuickMessage('Show me desserts')">
+                        🍰 Desserts
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
